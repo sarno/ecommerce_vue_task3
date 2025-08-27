@@ -50,16 +50,9 @@ const handleSystemThemeChange = () => {
 };
 
 export function initializeTheme() {
-    if (typeof window === 'undefined') {
-        return;
-    }
-
-    // Initialize theme from saved preference or default to system...
-    const savedAppearance = getStoredAppearance();
-    updateTheme(savedAppearance || 'system');
-
-    // Set up system theme change listener...
-    mediaQuery()?.addEventListener('change', handleSystemThemeChange);
+     const darkMode = localStorage.getItem('theme') === 'dark';
+    if (darkMode) document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark'); // default terang
 }
 
 const appearance = ref<Appearance>('system');
